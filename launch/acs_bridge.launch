@@ -1,0 +1,27 @@
+<!-- =============================================================================
+  @file acs_bridge.launch
+  @brief ROS1 launch file for ACS Bridge Node
+  @author SPX Development Team
+  @date 2025-12-27
+
+  @copyright Copyright (c) 2025 Syscon Robotics
+  @license Apache-2.0
+============================================================================= -->
+
+<launch>
+  <!-- Arguments -->
+  <arg name="config_file" default="$(find spx_acs_bridge)/config/acs_bridge_config.yaml"/>
+  <arg name="robot_id" default="$(optenv ROS_HOSTNAME R_001)"/>
+  <arg name="broker_uri" default="tcp://192.168.20.36:1883"/>
+  <arg name="output" default="screen"/>
+
+  <!-- ACS Bridge Node -->
+  <node name="acs_bridge_node" pkg="spx_acs_bridge" type="acs_bridge_node_exe" output="$(arg output)">
+    <!-- Load configuration file -->
+    <rosparam file="$(arg config_file)" command="load"/>
+    
+    <!-- Override parameters from arguments -->
+    <param name="robot_id" value="$(arg robot_id)"/>
+    <param name="mqtt/broker_uri" value="$(arg broker_uri)"/>
+  </node>
+</launch>

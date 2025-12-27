@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!-- 
+  @file package.xml
+  @brief Package manifest for spx_acs_bridge
+  @author SPX Development Team
+  @date 2025-12-27
+  
+  @copyright Copyright (c) 2025 Syscon Robotics
+  @license Apache-2.0
+-->
+<package format="2">
+  <name>spx_acs_bridge</name>
+  <version>1.0.0</version>
+  <description>
+    SPX ACS Bridge - 관제시스템(ACS)과 MQTT 통신을 담당하는 브릿지 노드.
+    다중 프로토콜 플러그인을 지원하며, Task Scheduler와 ROS 서비스/토픽으로 연동합니다.
+    H-ACS, VDA5050 등 다양한 관제 프로토콜을 pluginlib 기반으로 확장 가능합니다.
+  </description>
+
+  <maintainer email="dev@syscon.co.kr">SPX Development Team</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <!-- Build dependencies -->
+  <build_depend>roscpp</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>std_srvs</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>pluginlib</build_depend>
+  <build_depend>spx_common</build_depend>
+  <build_depend>spx_task_msgs</build_depend>
+  <build_depend>boost</build_depend>
+
+  <!-- Runtime dependencies -->
+  <exec_depend>roscpp</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>pluginlib</exec_depend>
+  <exec_depend>spx_common</exec_depend>
+  <exec_depend>spx_task_msgs</exec_depend>
+  <exec_depend>boost</exec_depend>
+
+  <!-- Test dependencies -->
+  <test_depend>rostest</test_depend>
+  <test_depend>gtest</test_depend>
+
+  <export>
+  </export>
+</package>

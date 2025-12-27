@@ -1,0 +1,54 @@
+# =============================================================================
+# @file acs_bridge_config.yaml
+# @brief ACS Bridge configuration file
+# @author SPX Development Team
+# @date 2025-12-27
+#
+# @copyright Copyright (c) 2025 Syscon Robotics
+# @license Apache-2.0
+# =============================================================================
+
+# MQTT Broker Settings
+mqtt:
+  broker_uri: "tcp://192.168.20.36:1883"
+  username: ""
+  password: ""
+  keepalive: 60          # Keepalive interval in seconds
+  reconnect_delay: 5     # Delay between reconnection attempts in seconds
+
+# Robot Identification
+# If not specified, uses ROS_HOSTNAME environment variable
+robot_id: ""
+
+# Status Reporting
+status_report_rate: 3.33  # Hz (300ms period)
+heartbeat_timeout: 10.0   # Heartbeat timeout in seconds
+
+# Protocol Plugins
+# List of protocol plugin class names to load
+# Each plugin handles a specific ACS protocol (H-ACS, VDA5050, etc.)
+protocol_plugins: []
+  # - "spx_hacs_protocol::HacsProtocol"
+  # - "spx_vda5050_protocol::Vda5050Protocol"
+
+# Protocol-specific configurations
+# Each protocol can have its own settings under its name
+protocols:
+  # H-ACS Protocol Configuration
+  hacs:
+    enabled: true
+    topics:
+      subscribe: "ACS.{RID}"
+      publish: "{RID}.ACS"
+    heartbeat:
+      enabled: true
+      timeout: 10.0
+
+  # VDA5050 Protocol Configuration (example)
+  vda5050:
+    enabled: false
+    topics:
+      subscribe: "uagv/v2/{RID}/order"
+      publish: "uagv/v2/{RID}/state"
+    manufacturer: "Syscon"
+    serial_number: "{RID}"
