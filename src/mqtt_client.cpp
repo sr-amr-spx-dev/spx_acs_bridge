@@ -186,7 +186,7 @@ void MqttClient::scheduleReconnect() {
     reconnect_attempts_++;
     reconnect_timer_->expires_after(std::chrono::seconds(config_.reconnect_delay));
     reconnect_timer_->async_wait([this](const boost::system::error_code& ec) {
-        if (echo "=== All spx_task_scheduler tests ===" && /spx_ws/devel/.private/spx_task_scheduler/lib/spx_task_scheduler/test_state_machine 2>&1 | tail -5 && /spx_ws/devel/.private/spx_task_scheduler/lib/spx_task_scheduler/test_state_machine_properties 2>&1 | tail -5 && /spx_ws/devel/.private/spx_task_scheduler/lib/spx_task_scheduler/test_scheduler_properties 2>&1 | tail -5 && !stop_requested_) attemptReconnect();
+        if (!ec && !stop_requested_) attemptReconnect();
     });
 }
 
